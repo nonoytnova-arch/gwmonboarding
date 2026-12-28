@@ -124,3 +124,4 @@ traced data shapes between backend SQL columns and frontend field names. I
 could not actually run `npm install` or start either server in the
 environment I built this in (no internet access there), so please treat
 first-run testing as still needed, and tell me the first error you hit.
+# gwmonboarding
