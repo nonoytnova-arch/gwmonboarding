@@ -1,0 +1,615 @@
+@import './styles/variables.css';
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/components.css';
+@import './styles/marketing.css';
+
+
+:root {
+  --gf-background: #070D17;
+  --gf-green: #78B84A;
+  --gf-cyan: #38C8E8;
+  --gf-blue: #2479C8;
+  --gf-particle: #b9eaff;
+}
+
+/* =========================================
+   MAIN BACKGROUND
+========================================= */
+.animated-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 50% -15%,
+      rgba(35, 88, 105, 0.28),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 5% 100%,
+      rgba(45, 105, 65, 0.10),
+      transparent 45%
+    ),
+    var(--gf-background);
+}
+/*
+.animated-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 50% -15%,
+      rgba(35, 88, 105, 0.28),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse at 5% 100%,
+      rgba(45, 105, 65, 0.10),
+      transparent 45%
+    ),
+    var(--gf-background);
+}
+*/
+/* Subtle atmospheric lighting */
+
+.animated-background::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      115deg,
+      transparent 25%,
+      rgba(100, 200, 220, 0.025) 50%,
+      transparent 75%
+    );
+
+  background-size: 200% 100%;
+  animation: atmosphereSweep 18s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   AURORA LIGHT EFFECTS
+========================================= */
+.aurora-one {
+  top: -35%;
+  left: -20%;
+  background: radial-gradient(
+    circle,
+    rgba(120, 184, 74, 0.9),
+    rgba(120, 184, 74, 0.15) 45%,
+    transparent 70%
+  );
+  animation: auroraFloatOne 24s ease-in-out infinite alternate;
+}
+
+.aurora-two {
+  top: 5%;
+  right: -30%;
+  background: radial-gradient(
+    circle,
+    rgba(56, 200, 232, 0.8),
+    rgba(36, 121, 200, 0.15) 48%,
+    transparent 70%
+  );
+  animation: auroraFloatTwo 30s ease-in-out infinite alternate;
+}
+
+.aurora-three {
+  bottom: -45%;
+  left: 20%;
+  background: radial-gradient(
+    circle,
+    rgba(36, 121, 200, 0.75),
+    rgba(120, 184, 74, 0.12) 48%,
+    transparent 70%
+  );
+  animation: auroraFloatThree 28s ease-in-out infinite alternate;
+}
+
+.light-orb {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.11;
+
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.orb-one {
+  top: 10%;
+  left: 10%;
+
+  background: var(--gf-green);
+
+  animation: orbFloatOne 20s ease-in-out infinite alternate;
+}
+
+.orb-two {
+  top: 40%;
+  right: 7%;
+
+  background: var(--gf-cyan);
+
+  animation: orbFloatTwo 24s ease-in-out infinite alternate;
+}
+
+.orb-three {
+  bottom: 4%;
+  left: 38%;
+
+  background: var(--gf-blue);
+
+  animation: orbFloatThree 27s ease-in-out infinite alternate;
+}
+
+.orb-four {
+  top: 66%;
+  left: -8%;
+
+  width: 220px;
+  height: 220px;
+
+  background: var(--gf-green);
+
+  animation: orbFloatFour 22s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   TECHNICAL BACKGROUND GRID
+========================================= */
+.background-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(130, 170, 190, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 170, 190, 0.09) 1px, transparent 1px);
+  background-size: 65px 65px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 18%,
+    black 80%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 18%,
+    black 80%,
+    transparent
+  );
+}
+
+.background-grid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(56, 200, 232, 0.07),
+    transparent 65%
+  );
+
+  animation: gridGlow 12s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   FLOATING PARTICLES
+========================================= */
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.particle {
+  position: absolute;
+  display: block;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+  background: #ffffff;
+
+  box-shadow:
+    0 0 5px 2px rgba(255, 255, 255, 0.75),
+    0 0 12px 4px rgba(255, 255, 255, 0.35),
+    0 0 22px 6px rgba(180, 225, 255, 0.18);
+
+  opacity: 0;
+
+  animation: particleFloat 8s linear infinite;
+}
+/*
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.particle {
+  position: absolute;
+  display: block;
+
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+  background: var(--gf-particle);
+
+  box-shadow:
+    0 0 6px 1px rgba(80, 190, 255, 0.45),
+    0 0 14px 3px rgba(80, 190, 255, 0.18);
+
+  opacity: 0;
+
+  animation: particleFloat 10s linear infinite;
+}
+*/
+/* Particle positions and timing */
+
+.particle:nth-child(1)  { left: 8%;  top: 90%; animation-delay: 0s; }
+.particle:nth-child(2)  { left: 17%; top: 85%; animation-delay: 2s; }
+.particle:nth-child(3)  { left: 25%; top: 95%; animation-delay: 4s; }
+.particle:nth-child(4)  { left: 35%; top: 90%; animation-delay: 1s; }
+.particle:nth-child(5)  { left: 45%; top: 95%; animation-delay: 3s; }
+.particle:nth-child(6)  { left: 55%; top: 90%; animation-delay: 5s; }
+.particle:nth-child(7)  { left: 65%; top: 95%; animation-delay: 1s; }
+.particle:nth-child(8)  { left: 75%; top: 90%; animation-delay: 4s; }
+.particle:nth-child(9)  { left: 85%; top: 95%; animation-delay: 2s; }
+.particle:nth-child(10) { left: 95%; top: 90%; animation-delay: 6s; }
+
+.particle:nth-child(11) { left: 12%; top: 80%; animation-delay: 3s; }
+.particle:nth-child(12) { left: 28%; top: 85%; animation-delay: 5s; }
+.particle:nth-child(13) { left: 40%; top: 80%; animation-delay: 1s; }
+.particle:nth-child(14) { left: 60%; top: 85%; animation-delay: 4s; }
+.particle:nth-child(15) { left: 72%; top: 80%; animation-delay: 2s; }
+.particle:nth-child(16) { left: 90%; top: 85%; animation-delay: 5s; }
+
+.particle:nth-child(17) { left: 20%; top: 75%; animation-delay: 6s; }
+.particle:nth-child(18) { left: 50%; top: 80%; animation-delay: 3s; }
+.particle:nth-child(19) { left: 80%; top: 75%; animation-delay: 1s; }
+.particle:nth-child(20) { left: 30%; top: 70%; animation-delay: 4s; }
+.particle:nth-child(21) { left: 70%; top: 70%; animation-delay: 2s; }
+.particle:nth-child(22) { left: 5%;  top: 70%; animation-delay: 5s; }
+.particle:nth-child(23) { left: 92%; top: 75%; animation-delay: 3s; }
+.particle:nth-child(24) { left: 48%; top: 65%; animation-delay: 6s; }
+
+
+/* Add subtle particle variations */
+/* Keep all particles bright white and clearly visible */
+
+.particle:nth-child(3n) {
+  width: 4px;
+  height: 4px;
+  animation-duration: 8s;
+}
+
+.particle:nth-child(4n) {
+  animation-duration: 8s;
+}
+
+.particle:nth-child(5n) {
+  background: #ffffff;
+
+  box-shadow:
+    0 0 5px 2px rgba(255, 255, 255, 0.75),
+    0 0 12px 4px rgba(255, 255, 255, 0.35),
+    0 0 22px 6px rgba(180, 225, 255, 0.18);
+}
+/*
+.particle:nth-child(3n) {
+  width: 2px;
+  height: 2px;
+  animation-duration: 12s;
+}
+
+.particle:nth-child(4n) {
+  animation-duration: 14s;
+}
+
+.particle:nth-child(5n) {
+  background: #c5f2a5;
+
+  box-shadow:
+    0 0 7px rgba(120, 184, 74, 0.65),
+    0 0 15px rgba(120, 184, 74, 0.22);
+}
+*/
+/* =========================================
+   EDGE VIGNETTE
+========================================= */
+
+.background-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 30%,
+      rgba(3, 8, 15, 0.18) 68%,
+      rgba(3, 8, 15, 0.52) 100%
+    );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   ANIMATION KEYFRAMES
+========================================= */
+
+@keyframes auroraFloatOne {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(7vw, 5vh, 0) scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(13vw, 11vh, 0) scale(1.16);
+  }
+}
+
+@keyframes auroraFloatTwo {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-7vw, 6vh, 0) scale(1.08);
+  }
+
+  100% {
+    transform: translate3d(-14vw, 12vh, 0) scale(1.14);
+  }
+}
+
+@keyframes auroraFloatThree {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(5vw, -6vh, 0) scale(1.09);
+  }
+
+  100% {
+    transform: translate3d(10vw, -13vh, 0) scale(1.17);
+  }
+}
+
+@keyframes orbFloatOne {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(100px, 80px, 0);
+  }
+}
+
+@keyframes orbFloatTwo {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-100px, 80px, 0);
+  }
+}
+
+@keyframes orbFloatThree {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(90px, -100px, 0);
+  }
+}
+
+@keyframes orbFloatFour {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(85px, -70px, 0);
+  }
+}
+@keyframes particleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.95;
+  }
+
+  45% {
+    transform: translate3d(18px, -45vh, 0) scale(1.2);
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: translate3d(-12px, -105vh, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Rising particles with gentle sideways movement */
+/*
+@keyframes particleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.65;
+  }
+
+  45% {
+    transform: translate3d(18px, -45vh, 0) scale(1);
+    opacity: 0.75;
+  }
+
+  85% {
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translate3d(-12px, -105vh, 0) scale(0.7);
+    opacity: 0;
+  }
+}
+*/
+/* Atmospheric light sweep */
+
+@keyframes atmosphereSweep {
+  from {
+    background-position: 100% 0;
+    opacity: 0.35;
+  }
+
+  to {
+    background-position: 0% 0;
+    opacity: 0.8;
+  }
+}
+
+/* Grid light breathing */
+
+@keyframes gridGlow {
+  from {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================================
+   RESPONSIVE OPTIMIZATION
+========================================= */
+
+@media (max-width: 1024px) {
+  .aurora {
+    filter: blur(90px);
+    opacity: 0.14;
+  }
+
+  .light-orb {
+    filter: blur(75px);
+  }
+}
+
+@media (max-width: 768px) {
+  .aurora {
+    width: 90vw;
+    height: 90vw;
+    min-width: 300px;
+    min-height: 300px;
+    filter: blur(75px);
+    opacity: 0.13;
+  }
+
+  .light-orb {
+    width: 190px;
+    height: 190px;
+    filter: blur(65px);
+    opacity: 0.08;
+  }
+
+  .orb-four {
+    width: 150px;
+    height: 150px;
+  }
+
+  .background-grid {
+    background-size: 48px 48px;
+    opacity: 0.075;
+  }
+
+  .particle {
+    box-shadow: 0 0 8px rgba(80, 190, 255, 0.45);
+  }
+}
+
+@media (max-width: 480px) {
+  .aurora {
+    filter: blur(65px);
+    opacity: 0.11;
+  }
+
+  .light-orb {
+    filter: blur(55px);
+    opacity: 0.07;
+  }
+
+  .background-grid {
+    background-size: 42px 42px;
+    opacity: 0.06;
+  }
+
+  .background-vignette {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 25%,
+      rgba(3, 8, 15, 0.48) 100%
+    );
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY: REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-background::before,
+  .aurora,
+  .light-orb,
+  .particle,
+  .background-grid::after {
+    animation: none !important;
+  }
+
+  .particle {
+    opacity: 0.25;
+  }
+}
